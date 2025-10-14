@@ -1,93 +1,276 @@
-# IC_Faixa_Azul_SP
+# 🚗 Análise de Dados - Faixas Azuis de São Paulo
 
+## 📋 Descrição do Projeto
 
+Este projeto tem como objetivo **analisar a efetividade das faixas azuis implementadas na cidade de São Paulo**, através de uma análise comparativa dos acidentes de trânsito antes e depois da implementação dessas faixas. O projeto combina **análise espacial avançada** com **visualização interativa** para fornecer insights sobre o impacto das faixas azuis na segurança viária.
 
-## Getting started
+### 🎯 Objetivos Principais
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+1. **Mapeamento das Faixas Azuis**: Criar mapas interativos em HTML e shapefiles para visualização e compartilhamento das localizações das faixas azuis
+2. **Análise de Efetividade**: Avaliar o impacto das faixas azuis na redução de acidentes de trânsito
+3. **Análise Espacial**: Utilizar diferentes buffers (10m, 30m, 50m) para análise espacial robusta
+4. **Visualização de Dados**: Gerar mapas interativos, gráficos e relatórios para comunicação dos resultados
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+## 🗂️ Estrutura do Projeto
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/arthurnunes16/ic_faixa_azul_sp.git
-git branch -M main
-git push -uf origin main
+IC-AnaliseDeDados-Faixas-Azuis-SP/
+├── analiseDeDados/                    # 📊 Análise principal de dados
+│   ├── AcidentesFaixaAzul/            # Dados e análises das faixas azuis
+│   │   ├── Dados-Faixa-Azul/          # Dados CSV das faixas
+│   │   ├── ShapeFile-Faixas_Azuis/    # Geometrias das faixas
+│   │   └── cache/                     # Cache de dados processados
+│   ├── Scripts/                       # Scripts organizados por categoria
+│   │   ├── Analise/                   # Scripts de análise e gráficos
+│   │   ├── GeracaoCSV/                # Scripts para gerar CSVs de acidentes
+│   │   └── GeracaoMapas/              # Scripts para gerar mapas
+│   ├── base_motocicleta_filtrada (5).csv  # Base de dados de acidentes
+│   └── config.py                      # Configurações centralizadas
+├── geodata/                           # 🌍 Dados geoespaciais
+│   ├── dados_rotas_sentido_1.geojson  # Faixas azuis - sentido 1
+│   ├── dados_rotas_sentido_2.geojson  # Faixas azuis - sentido 2
+│   └── dados_rotas_futuras.geojson    # Faixas azuis futuras
+├── scripts/                           # 🛠️ Scripts utilitários
+│   ├── gerar_mapa.py                  # Gerador de mapas interativos
+│   ├── gerar_mapa_shapefile.py        # Gerador de shapefiles
+│   └── converter_csv_to_geodf.py      # Conversor de dados
+├── visualizacoes/                     # 📊 Mapas e visualizações geradas
+│   └── mapa_faixas_azuis_completo.html
+└── config/                            # ⚙️ Configurações do sistema
+    └── logger_config.py
 ```
 
-## Integrate with your tools
+## 🚀 Como Gerar os Mapas
 
-- [ ] [Set up project integrations](https://gitlab.com/arthurnunes16/ic_faixa_azul_sp/-/settings/integrations)
+### 1. **Mapa Interativo HTML das Faixas Azuis**
 
-## Collaborate with your team
+Para gerar um mapa interativo completo das faixas azuis em formato HTML:
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+```bash
+# Navegar para a pasta scripts
+cd scripts
 
-## Test and Deploy
+# Executar o gerador de mapa interativo
+python gerar_mapa.py
+```
 
-Use the built-in continuous integration in GitLab.
+**Resultado**: O mapa será salvo em `visualizacoes/mapa_faixas_azuis_completo.html`
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+**Características do mapa**:
+- 🗺️ Visualização interativa das faixas azuis existentes (azul) e futuras (verde)
+- 📏 Informações de extensão total por faixa
+- 📅 Datas de implementação
+- 🖱️ Tooltips informativos ao passar o mouse
+- 🔍 Zoom e navegação interativa
 
-***
+### 2. **Shapefiles para Compartilhamento**
 
-# Editing this README
+Para gerar shapefiles que podem ser compartilhados e utilizados em softwares GIS:
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+```bash
+# Navegar para a pasta scripts
+cd scripts
 
-## Suggestions for a good README
+# Executar o gerador de shapefiles
+python gerar_mapa_shapefile.py
+```
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+**Resultado**: Shapefiles serão salvos na pasta `shapefiles/`:
+- `faixas_existentes.shp` - Faixas azuis já implementadas
+- `faixas_futuras.shp` - Faixas azuis planejadas
 
-## Name
-Choose a self-explaining name for your project.
+**Arquivos gerados**:
+- `.shp` - Geometrias das faixas
+- `.dbf` - Tabela de atributos
+- `.shx` - Índice espacial
+- `.prj` - Informações de projeção
+- `.cpg` - Codificação de caracteres
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+### 3. **Mapas de Análise de Acidentes**
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+Para gerar mapas de análise dos acidentes antes e depois da implementação:
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+```bash
+# Navegar para a pasta de geração de mapas
+cd analiseDeDados/Scripts/GeracaoMapas
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+# Gerar todos os mapas de uma vez
+python gerar_todos_os_mapas.py
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+# Ou gerar mapas individuais
+python gerar_mapa_acidentes_antes_10m.py    # Acidentes antes - buffer 10m
+python gerar_mapa_acidentes_depois_10m.py   # Acidentes depois - buffer 10m
+python gerar_mapa_comparativo_10m.py        # Comparativo - buffer 10m
+```
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+**Tipos de mapas gerados**:
+- 📘 **Mapas ANTES**: Faixas azuis com intensidade de acidentes antes da implementação
+- 📕 **Mapas DEPOIS**: Faixas azuis com intensidade de acidentes depois da implementação
+- 📊 **Mapas Comparativos**: Análise visual da efetividade (verde=redução, vermelho=aumento)
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+## 📊 Análise de Dados
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+### **Metodologia de Análise**
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+O projeto utiliza uma **metodologia híbrida inclusiva** para análise espacial:
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+1. **Filtragem por Logradouro**: Atribuição baseada no nome da rua/avenida
+2. **Validação Espacial**: Uso de buffers diferenciados (10m, 30m, 50m)
+3. **Tratamento Específico por Faixa**:
+   - **Minhocão**: Apenas logradouro (sem validação espacial)
+   - **Corredor Norte-Sul**: Estratégia inclusiva
+   - **Outras faixas**: Buffer para validação espacial
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+### **Execução da Análise Completa**
 
-## License
-For open source projects, say how it is licensed.
+```bash
+# Navegar para a pasta principal de análise
+cd analiseDeDados
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+# Executar análise completa (recomendado)
+python executar_analise_completa.py
+
+# Ou executar passo a passo:
+
+# 1. Gerar CSVs de acidentes atribuídos
+cd Scripts/GeracaoCSV
+python gerar_csv_acidentes_atribuidos_inclusivo_hibrido_10m.py
+python gerar_csv_acidentes_atribuidos_inclusivo_hibrido_30m.py
+python gerar_csv_acidentes_atribuidos_inclusivo_hibrido_50m.py
+
+# 2. Executar análises estatísticas
+cd ../Analise
+python analise_graficos_csv_hibrido_10m.py
+python analise_graficos_csv_hibrido_30m.py
+python analise_graficos_csv_hibrido_50m.py
+
+# 3. Gerar mapas de análise
+cd ../GeracaoMapas
+python gerar_todos_os_mapas.py
+```
+
+### **Tipos de Análise Realizadas**
+
+- 📈 **Distribuição Temporal**: Comparação antes vs. depois da implementação
+- 📊 **Efetividade por Faixa**: Cálculo de redução/aumento percentual
+- 👥 **Análise por Tipo de Vítima**: Motorista, passageiro, pedestre
+- ⚠️ **Análise por Gravidade**: Fatal, grave, leve
+- 🏆 **Rankings**: Top 5 faixas com maior redução/aumento
+- 🗺️ **Análise Espacial**: Distribuição geográfica dos acidentes
+
+## 🔧 Instalação e Configuração
+
+### **Pré-requisitos**
+
+- Python 3.8 ou superior
+- Dependências listadas em `requirements.txt`
+
+### **Instalação das Dependências**
+
+```bash
+# Instalar dependências principais
+pip install -r requirements.txt
+
+# Ou instalar dependências específicas
+pip install pandas geopandas folium matplotlib seaborn numpy shapely scipy
+```
+
+### **Verificação da Estrutura**
+
+```bash
+# Verificar se todos os arquivos necessários estão presentes
+cd analiseDeDados
+python config.py
+```
+
+## 📁 Arquivos de Saída
+
+### **Mapas Interativos**
+- `mapa_faixas_azuis_completo.html` - Mapa completo das faixas azuis
+- `mapa_acidentes_antes_[buffer]m.html` - Acidentes antes da implementação
+- `mapa_acidentes_depois_[buffer]m.html` - Acidentes depois da implementação
+- `mapa_comparativo_[buffer]m.html` - Análise comparativa
+
+### **Shapefiles**
+- `faixas_existentes.shp` - Faixas azuis implementadas
+- `faixas_futuras.shp` - Faixas azuis planejadas
+
+### **Dados Processados**
+- `acidentes_atribuidos_faixas_azuis_inclusivo_hibrido_[buffer]m.csv`
+- `estatisticas_csv_hibrido_[buffer]m.csv`
+
+## 🎯 Principais Resultados
+
+### **Insights sobre Efetividade**
+- Identificação das faixas azuis mais efetivas na redução de acidentes
+- Análise temporal do impacto da implementação
+- Comparação entre diferentes tipos de vítimas e gravidade dos acidentes
+
+### **Visualizações Espaciais**
+- Mapas interativos para análise geográfica
+- Identificação de padrões espaciais nos acidentes
+- Comparação visual antes vs. depois da implementação
+
+### **Dados para Pesquisa**
+- Base de dados estruturada para análises futuras
+- Metodologia replicável para outras cidades
+- Shapefiles para uso em softwares GIS
+
+## 🔍 Interpretação dos Resultados
+
+### **Cores dos Mapas**
+- 🔵 **Azul**: Faixas azuis existentes
+- 🟢 **Verde**: Faixas azuis futuras/planejadas
+- 🔴 **Vermelho**: Áreas com aumento de acidentes
+- 🟢 **Verde**: Áreas com redução de acidentes
+- 🟠 **Laranja**: Áreas neutras (sem mudança significativa)
+
+### **Buffers de Análise**
+- **10m**: Análise de alta precisão espacial
+- **30m**: Análise balanceada (recomendada)
+- **50m**: Análise inclusiva para capturar mais acidentes
+
+## 📞 Suporte e Troubleshooting
+
+### **Problemas Comuns**
+
+1. **Erro: "Arquivo não encontrado"**
+   ```bash
+   # Verificar estrutura do projeto
+   python config.py
+   ```
+
+2. **Erro: "Dependências não encontradas"**
+   ```bash
+   # Reinstalar dependências
+   pip install -r requirements.txt
+   ```
+
+3. **Mapas não carregam**
+   - Verificar se os arquivos HTML foram gerados
+   - Testar em navegador diferente
+   - Verificar caminhos dos arquivos
+
+### **Logs e Debugging**
+
+O projeto utiliza sistema de logging configurado em `config/logger_config.py` para facilitar o debugging e monitoramento dos processos.
+
+## 📚 Referências Técnicas
+
+- **Sistema de Coordenadas**: SIRGAS 2000 (EPSG:31983)
+- **Bibliotecas Principais**: Geopandas, Folium, Matplotlib, Pandas
+- **Metodologia**: Análise espacial híbrida inclusiva
+- **Dados**: Base de acidentes de trânsito de São Paulo
+
+## 🎯 Próximos Passos
+
+1. **Análise dos Resultados**: Abrir os mapas HTML no navegador e analisar os CSVs
+2. **Interpretação**: Identificar padrões e insights sobre a efetividade das faixas azuis
+3. **Compartilhamento**: Utilizar os shapefiles para análises em softwares GIS
+4. **Relatórios**: Documentar descobertas e propor melhorias
+
+---
+
+**Desenvolvido para análise da efetividade das faixas azuis na cidade de São Paulo** 🚗💙
+
+*Este projeto combina análise de dados espaciais com visualização interativa para fornecer insights sobre o impacto das faixas azuis na segurança viária da cidade de São Paulo.*
