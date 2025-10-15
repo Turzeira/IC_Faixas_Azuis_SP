@@ -14,7 +14,7 @@ Este projeto tem como objetivo **analisar a efetividade das faixas azuis impleme
 ## 🗂️ Estrutura do Projeto
 
 ```
-IC-AnaliseDeDados-Faixas-Azuis-SP/
+IC-Faixas-Azuis-SP/
 ├── analiseDeDados/                    # 📊 Análise principal de dados
 │   ├── AcidentesFaixaAzul/            # Dados e análises das faixas azuis
 │   │   ├── Dados-Faixa-Azul/          # Dados CSV das faixas
@@ -127,10 +127,7 @@ O projeto utiliza uma **metodologia híbrida inclusiva** para análise espacial:
 # Navegar para a pasta principal de análise
 cd analiseDeDados
 
-# Executar análise completa (recomendado)
-python executar_analise_completa.py
-
-# Ou executar passo a passo:
+# Executar análise passo a passo:
 
 # 1. Gerar CSVs de acidentes atribuídos
 cd Scripts/GeracaoCSV
