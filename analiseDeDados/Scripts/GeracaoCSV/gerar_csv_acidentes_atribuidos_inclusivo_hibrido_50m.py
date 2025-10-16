@@ -19,6 +19,7 @@ ESTRATÉGIA INCLUSIVA HÍBRIDA:
 2. SEGUNDO: Validar espacialmente com regras específicas por faixa:
    - MINHOCÃO: Apenas logradouro (sem validação espacial)
    - CORREDOR NORTE-SUL: Estratégia inclusiva anterior (logradouro + buffer)
+   - Avenida Jacu Pêssego: Estratégia inclusiva similar ao Corredor Norte-Sul (logradouro + buffer)
    - OUTRAS FAIXAS: Buffer maior (50m) para validação espacial
 3. TERCEIRO: Usar buffer menor (10m) para acidentes sem logradouro ou logradouro não correspondente
 4. COMBINAR: Ambos os métodos com validação espacial específica por faixa
@@ -30,6 +31,9 @@ ESTRATÉGIA INCLUSIVA HÍBRIDA:
    - Corredor Norte-Sul: Estratégia inclusiva anterior (logradouro + buffer)
    - Corredor Norte-Sul: Exclusão de IDs específicos (localizados muito longe das faixas)
    - Corredor Norte-Sul: Exclusão de coordenadas específicas (lat/lon exatas)
+   - Avenida Jacu Pêssego: Estratégia inclusiva similar ao Corredor Norte-Sul (logradouro + buffer)
+   - Avenida Jacu Pêssego: Logradouros específicos (AVENIDA JACU PÊSSEGO, etc.)
+   - Avenida Jacu Pêssego: Exclusão de IDs específicos (localizados muito longe das faixas)
 
 PRINCIPAIS MELHORIAS:
 - Buffer maior (50m) para acidentes por logradouro
@@ -64,6 +68,7 @@ class GeradorCSVAcidentesAtribuidosInclusivoHibrido:
         self.raio_analise_logradouro = 50  # metros para acidentes por logradouro (LOGRADOURO_HIBRIDO)
         self.raio_analise_buffer = 10  # metros para acidentes apenas por buffer (BUFFER_HIBRIDO - sempre 10m)
         self.raio_analise_corredor = 10  # metros para Corredor Norte-Sul
+        self.raio_analise_jacu = 10  # metros para Avenida Jacu Pêssego
         self.periodo_ideal = 365  # 1 ano (ideal)
         self.periodo_minimo = 90  # 3 meses (mínimo aceitável)
         
@@ -83,6 +88,16 @@ class GeradorCSVAcidentesAtribuidosInclusivoHibrido:
             'AVENIDA RUBEM BERTA',
             'AVENIDA PRESTE MAIA',
             'AVENIDA SANTOS DUMONT'
+        ]
+        
+        # Critérios específicos para a Avenida Jacu Pêssego
+        self.logradouros_jacu_pessego = [
+            'AVENIDA JACU PÊSSEGO',
+            'AVENIDA VICEPRESIDENTE JOSÉ ALENCAR GOMES DA SILV',
+            'AVENIDA JACU PESSEGO NOVA TRABALHADORES',
+            'AVENIDA JOSÉ ALENCAR GOMES DA SILVA',
+            'JACU PÊSSEGO AVENIDA JACUPÊSSEGO VILA JACUÍ',
+            'AVENIDA JACU-PÊSSEGO'
         ]
         
         # IDs de sinistros a serem excluídos do Corredor Norte-Sul (localizados muito longe das faixas)
@@ -106,7 +121,14 @@ class GeradorCSVAcidentesAtribuidosInclusivoHibrido:
             1433103, 1895301, 1912256, 2151557, 1566210, 2449245, 1572662, 2264357, 2029488,
             2419953, 1289252, 1274333, 1964670, 2448199, 1572662, 2412305, 1688488, 2445576,
             1572662, 2385051, 1261325, 2442092, 1572662, 1694905, 2353941, 2430393, 1572662,
-            2267999, 2427338, 2131642, 2421470, 2031436, 2420686, 1907079, 1994619, 2002485
+            2267999, 2427338, 2131642, 2421470, 2031436, 2420686, 1907079, 1994619, 2002485,
+            1730444
+
+        ]
+        
+        # IDs de sinistros a serem excluídos da Avenida Jacu Pêssego (localizados muito longe das faixas)
+        self.ids_excluidos_jacu_pessego = [
+            2478422, 2463801, 2463984, 2466393, 2324963, 2336902, 2365028, 2396935, 2407728, 2394326
         ]
         
         # Coordenadas específicas a serem excluídas do Corredor Norte-Sul
@@ -450,6 +472,17 @@ class GeradorCSVAcidentesAtribuidosInclusivoHibrido:
             ]
             return acidentes_logradouro
         
+        if 'Jacu Pessego' in nome_faixa or 'Avenida Jacu Pessego' in nome_faixa:
+            # Para a Avenida Jacu Pêssego, usar critérios específicos
+            acidentes_logradouro = acidentes_periodo[
+                acidentes_periodo['logradouro'].str.contains(
+                    '|'.join(self.logradouros_jacu_pessego), 
+                    case=False, 
+                    na=False
+                )
+            ]
+            return acidentes_logradouro
+        
         # Para outras faixas, gerar padrões baseados no nome
         padroes = self._gerar_padroes_logradouro(nome_faixa)
         
@@ -493,6 +526,24 @@ class GeradorCSVAcidentesAtribuidosInclusivoHibrido:
         acidentes_excluidos = len(acidentes) - len(acidentes_filtrados)
         if acidentes_excluidos > 0:
             print(f"         🚫 Excluídos {acidentes_excluidos} sinistros específicos do Corredor Norte-Sul")
+        
+        return acidentes_filtrados
+    
+    def _filtrar_ids_excluidos_jacu_pessego(self, acidentes, nome_faixa):
+        """Filtra IDs de sinistros que devem ser excluídos da Avenida Jacu Pêssego"""
+        if 'Jacu Pêssego' not in nome_faixa and 'Avenida Jacu Pessego' not in nome_faixa:
+            return acidentes
+        
+        if len(acidentes) == 0:
+            return acidentes
+        
+        # Filtrar acidentes excluindo os IDs específicos
+        acidentes_filtrados = acidentes[~acidentes['id_sinistro'].isin(self.ids_excluidos_jacu_pessego)]
+        
+        # Contar quantos foram excluídos
+        acidentes_excluidos = len(acidentes) - len(acidentes_filtrados)
+        if acidentes_excluidos > 0:
+            print(f"         🚫 Excluídos {acidentes_excluidos} sinistros específicos da Avenida Jacu Pêssego")
         
         return acidentes_filtrados
     
@@ -578,15 +629,26 @@ class GeradorCSVAcidentesAtribuidosInclusivoHibrido:
             acidentes_logradouro = self._filtrar_coordenadas_excluidas_minhocao(acidentes_logradouro, nome_faixa)
             return acidentes_logradouro
         
-        # CASO ESPECIAL 2: Corredor Norte-Sul - Logradouros específicos + buffer 50m como validação
+        # CASO ESPECIAL 2: Corredor Norte-Sul - Logradouros específicos + buffer 10m como validação
         if 'Corredor Norte-Sul' in nome_faixa:
-            print(f"         🛣️ Corredor Norte-Sul: Logradouros específicos + buffer 50m como validação")
-            # Para o Corredor Norte-Sul, usar buffer de 50m como validação espacial
+            print(f"         🛣️ Corredor Norte-Sul: Logradouros específicos + buffer 10m como validação")
+            # Para o Corredor Norte-Sul, usar buffer de 10m como validação espacial
             acidentes_logradouro_validados = acidentes_logradouro[
                 acidentes_logradouro.geometry.within(geometria_faixa_corredor)
             ]
             # Aplicar filtro de IDs excluídos
             acidentes_logradouro_validados = self._filtrar_ids_excluidos_corredor_norte_sul(acidentes_logradouro_validados, nome_faixa)
+            return acidentes_logradouro_validados
+        
+        # CASO ESPECIAL 3: Avenida Jacu Pêssego - Logradouros específicos + buffer 10m como validação
+        if 'Jacu Pêssego' in nome_faixa or 'Avenida Jacu Pessego' in nome_faixa:
+            print(f"         🛣️ Avenida Jacu Pêssego: Logradouros específicos + buffer 10m como validação")
+            # Para a Avenida Jacu Pêssego, usar buffer de 10m como validação espacial (mesmo que Corredor Norte-Sul)
+            acidentes_logradouro_validados = acidentes_logradouro[
+                acidentes_logradouro.geometry.within(geometria_faixa_corredor)
+            ]
+            # Aplicar filtro de IDs excluídos
+            acidentes_logradouro_validados = self._filtrar_ids_excluidos_jacu_pessego(acidentes_logradouro_validados, nome_faixa)
             return acidentes_logradouro_validados
         
         # CASO GERAL: Outras faixas - Buffer maior (50m) para validação espacial
@@ -602,9 +664,13 @@ class GeradorCSVAcidentesAtribuidosInclusivoHibrido:
         if metodo_atribuicao == 'LOGRADOURO_MINHAOCAO':
             return 'LOGRADOURO'  # Minhocão: apenas logradouro (sem validação espacial)
         elif metodo_atribuicao == 'LOGRADOURO_CORREDOR':
-            return 'LOGRADOURO'  # Corredor Norte-Sul: apenas logradouro (sem validação espacial)
+            return 'LOGRADOURO'  # Corredor Norte-Sul: logradouro (com validação espacial 10m)
         elif metodo_atribuicao == 'BUFFER_CORREDOR':
             return self.raio_analise_buffer  # 10m para Corredor Norte-Sul (buffer como fallback)
+        elif metodo_atribuicao == 'LOGRADOURO_JACU_PESSEGO':
+            return 'LOGRADOURO'  # Avenida Jacu Pêssego: logradouro (com validação espacial 10m)
+        elif metodo_atribuicao == 'BUFFER_JACU_PESSEGO':
+            return self.raio_analise_buffer  # 10m para Avenida Jacu Pêssego (buffer como fallback)
         elif metodo_atribuicao == 'LOGRADOURO_HIBRIDO':
             return self.raio_analise_logradouro  # 50m para outras faixas
         else:  # BUFFER_HIBRIDO
@@ -673,12 +739,77 @@ class GeradorCSVAcidentesAtribuidosInclusivoHibrido:
         
         return lista_acidentes
     
+    def _processar_acidentes_jacu_pessego(self, geometria_faixa_buffer, acidentes_periodo, nome_faixa, periodo_relativo, data_implementacao, periodos):
+        """Processa acidentes da Avenida Jacu Pêssego usando estratégia inclusiva similar ao Corredor Norte-Sul"""
+        lista_acidentes = []
+        
+        # MÉTODO 1: Filtrar por logradouro específico da Avenida Jacu Pêssego
+        acidentes_logradouro = self._filtrar_acidentes_por_logradouro(acidentes_periodo, nome_faixa)
+        
+        # MÉTODO 2: Filtrar por buffer (para todos os acidentes)
+        acidentes_buffer = self._filtrar_acidentes_por_buffer(acidentes_periodo, geometria_faixa_buffer)
+        
+        # FILTRO ESPECÍFICO: Excluir IDs específicos da Avenida Jacu Pêssego
+        acidentes_logradouro = self._filtrar_ids_excluidos_jacu_pessego(acidentes_logradouro, nome_faixa)
+        acidentes_buffer = self._filtrar_ids_excluidos_jacu_pessego(acidentes_buffer, nome_faixa)
+        
+        # COMBINAR AMBOS OS MÉTODOS (evitar duplicatas) - ESTRATÉGIA INCLUSIVA SIMILAR AO CORREDOR NORTE-SUL
+        # Criar conjunto de IDs únicos de cada método
+        ids_logradouro = set(acidentes_logradouro['id_sinistro'].unique())
+        ids_buffer = set(acidentes_buffer['id_sinistro'].unique())
+        
+        # IDs únicos de cada método
+        ids_apenas_logradouro = ids_logradouro - ids_buffer
+        ids_apenas_buffer = ids_buffer - ids_logradouro
+        ids_ambos = ids_logradouro & ids_buffer
+        
+        # Estatísticas da estratégia inclusiva para Avenida Jacu Pêssego
+        total_logradouro = len(ids_apenas_logradouro)
+        total_buffer = len(ids_apenas_buffer)
+        total_ambos = len(ids_ambos)
+        total_geral = total_logradouro + total_buffer + total_ambos
+        
+        print(f"      🔍 Estratégia INCLUSIVA (Avenida Jacu Pêssego):")
+        print(f"         📝 Apenas logradouro: {total_logradouro} acidentes")
+        print(f"         📍 Apenas buffer (10m): {total_buffer} acidentes")
+        print(f"         🔄 Ambos métodos: {total_ambos} acidentes")
+        print(f"         📊 Total único: {total_geral} acidentes")
+        
+        # Processar acidentes encontrados apenas por logradouro
+        if total_logradouro > 0:
+            acidentes_logradouro_unicos = acidentes_logradouro[acidentes_logradouro['id_sinistro'].isin(ids_apenas_logradouro)]
+            lista_acidentes.extend(self._processar_lista_acidentes(
+                acidentes_logradouro_unicos, nome_faixa, periodo_relativo, data_implementacao, periodos, 'LOGRADOURO_JACU_PESSEGO'
+            ))
+        
+        # Processar acidentes encontrados apenas por buffer
+        if total_buffer > 0:
+            acidentes_buffer_unicos = acidentes_buffer[acidentes_buffer['id_sinistro'].isin(ids_apenas_buffer)]
+            lista_acidentes.extend(self._processar_lista_acidentes(
+                acidentes_buffer_unicos, nome_faixa, periodo_relativo, data_implementacao, periodos, 'BUFFER_JACU_PESSEGO'
+            ))
+        
+        # Processar acidentes encontrados por ambos os métodos (priorizar logradouro)
+        if total_ambos > 0:
+            acidentes_ambos = acidentes_logradouro[acidentes_logradouro['id_sinistro'].isin(ids_ambos)]
+            lista_acidentes.extend(self._processar_lista_acidentes(
+                acidentes_ambos, nome_faixa, periodo_relativo, data_implementacao, periodos, 'LOGRADOURO_JACU_PESSEGO'
+            ))
+        
+        return lista_acidentes
+    
     def _processar_acidentes_inclusivo_hibrido(self, geometria_faixa_logradouro, geometria_faixa_buffer, geometria_faixa_corredor, acidentes_periodo, nome_faixa, periodo_relativo, data_implementacao, periodos):
         """Processa acidentes usando estratégia inclusiva híbrida (buffer maior para logradouro, menor para buffer)"""
         
         # EXCEÇÃO: Corredor Norte-Sul usa estratégia inclusiva anterior (sem validação espacial)
         if 'Corredor Norte-Sul' in nome_faixa:
             return self._processar_acidentes_corredor_norte_sul(
+                geometria_faixa_buffer, acidentes_periodo, nome_faixa, periodo_relativo, data_implementacao, periodos
+            )
+        
+        # EXCEÇÃO: Avenida Jacu Pêssego usa estratégia inclusiva similar ao Corredor Norte-Sul
+        if 'Jacu Pêssego' in nome_faixa or 'Avenida Jacu Pessego' in nome_faixa:
+            return self._processar_acidentes_jacu_pessego(
                 geometria_faixa_buffer, acidentes_periodo, nome_faixa, periodo_relativo, data_implementacao, periodos
             )
         
@@ -852,6 +983,9 @@ class GeradorCSVAcidentesAtribuidosInclusivoHibrido:
         print("      • Corredor Norte-Sul: Estratégia inclusiva anterior (logradouro + buffer como fallback)")
         print("      • Corredor Norte-Sul: Exclusão de IDs específicos (localizados muito longe das faixas)")
         print("      • Corredor Norte-Sul: Exclusão de coordenadas específicas (lat/lon exatas)")
+        print("      • Avenida Jacu Pêssego: Estratégia inclusiva similar ao Corredor Norte-Sul")
+        print("      • Avenida Jacu Pêssego: Logradouros específicos (AVENIDA JACU PÊSSEGO, etc.)")
+        print("      • Avenida Jacu Pêssego: Exclusão de IDs específicos (localizados muito longe das faixas)")
         
         lista_acidentes_atribuidos = []
         
@@ -957,12 +1091,16 @@ class GeradorCSVAcidentesAtribuidosInclusivoHibrido:
         metodo_minhocao = len(df_acidentes[df_acidentes['metodo_atribuicao'] == 'LOGRADOURO_MINHAOCAO'])
         metodo_corredor_logradouro = len(df_acidentes[df_acidentes['metodo_atribuicao'] == 'LOGRADOURO_CORREDOR'])
         metodo_corredor_buffer = len(df_acidentes[df_acidentes['metodo_atribuicao'] == 'BUFFER_CORREDOR'])
+        metodo_jacu_pessego_logradouro = len(df_acidentes[df_acidentes['metodo_atribuicao'] == 'LOGRADOURO_JACU_PESSEGO'])
+        metodo_jacu_pessego_buffer = len(df_acidentes[df_acidentes['metodo_atribuicao'] == 'BUFFER_JACU_PESSEGO'])
         metodo_logradouro_hibrido = len(df_acidentes[df_acidentes['metodo_atribuicao'] == 'LOGRADOURO_HIBRIDO'])
         metodo_buffer_hibrido = len(df_acidentes[df_acidentes['metodo_atribuicao'] == 'BUFFER_HIBRIDO'])
         
         print(f"   • Acidentes por logradouro (Minhocão): {metodo_minhocao}")
         print(f"   • Acidentes por logradouro (Corredor Norte-Sul): {metodo_corredor_logradouro}")
         print(f"   • Acidentes por buffer (Corredor Norte-Sul): {metodo_corredor_buffer}")
+        print(f"   • Acidentes por logradouro (Avenida Jacu Pêssego): {metodo_jacu_pessego_logradouro}")
+        print(f"   • Acidentes por buffer (Avenida Jacu Pêssego): {metodo_jacu_pessego_buffer}")
         print(f"   • Acidentes por logradouro (50m): {metodo_logradouro_hibrido}")
         print(f"   • Acidentes por buffer (10m): {metodo_buffer_hibrido}")
         
@@ -989,6 +1127,8 @@ def main():
     print("   5. EXCEÇÕES IMPLEMENTADAS:")
     print("      • Minhocão: Sem validação espacial (apenas logradouro)")
     print("      • Corredor Norte-Sul: Estratégia inclusiva anterior (logradouro + buffer como fallback)")
+    print("      • Avenida Jacu Pêssego: Estratégia inclusiva similar ao Corredor Norte-Sul")
+    print("      • Avenida Jacu Pêssego: Exclusão de IDs específicos (localizados muito longe das faixas)")
     print("="*100)
     
     # Criar instância do gerador
@@ -1011,8 +1151,10 @@ def main():
         print("   • Tipo de vítima e gravidade (FATAL, GRAVE, LEVE, NAO DISPONIVEL)")
         print("   • Método de atribuição específico por faixa:")
         print("     - LOGRADOURO_MINHAOCAO: Minhocão (sem validação espacial)")
-        print("     - LOGRADOURO_CORREDOR: Corredor Norte-Sul (sem validação espacial)")
+        print("     - LOGRADOURO_CORREDOR: Corredor Norte-Sul (logradouro + validação espacial 10m)")
         print("     - BUFFER_CORREDOR: Corredor Norte-Sul (buffer como fallback)")
+        print("     - LOGRADOURO_JACU_PESSEGO: Avenida Jacu Pêssego (logradouro + validação espacial 10m)")
+        print("     - BUFFER_JACU_PESSEGO: Avenida Jacu Pêssego (buffer como fallback)")
         print("     - LOGRADOURO_HIBRIDO: Outras faixas (50m)")
         print("     - BUFFER_HIBRIDO: Buffer (10m)")
         print("   • EXCEÇÕES IMPLEMENTADAS:")
@@ -1021,6 +1163,9 @@ def main():
         print("     - Corredor Norte-Sul: Estratégia inclusiva anterior (logradouro + buffer como fallback)")
         print("     - Corredor Norte-Sul: Exclusão de IDs específicos (localizados muito longe das faixas)")
         print("     - Corredor Norte-Sul: Exclusão de coordenadas específicas (lat/lon exatas)")
+        print("     - Avenida Jacu Pêssego: Estratégia inclusiva similar ao Corredor Norte-Sul")
+        print("     - Avenida Jacu Pêssego: Logradouros específicos (AVENIDA JACU PÊSSEGO, etc.)")
+        print("     - Avenida Jacu Pêssego: Exclusão de IDs específicos (localizados muito longe das faixas)")
         print("   • Raio de atribuição específico por método")
         print("   • Informações sobre o período de análise")
         print("   • Campos adicionais disponíveis na base de dados")

@@ -833,7 +833,7 @@ class GeradorCSVAcidentesAtribuidosInclusivoHibrido:
         
         return lista_acidentes
     
-    def gerar_csv_acidentes_atribuidos(self, arquivo_saida="acidentes_atribuidos_faixas_azuis_inclusivo_hibrido_10m.csv"):
+    def gerar_csv_acidentes_atribuidos(self, arquivo_saida="acidentes_atribuidos_faixas_azuis_inclusivo_hibrido.csv"):
         """Gera CSV com todos os acidentes atribuidos a cada faixa azul - VERSÃO INCLUSIVA HÍBRIDA"""
         print("\n🔍 Gerando CSV com acidentes atribuidos as faixas azuis (VERSÃO INCLUSIVA HÍBRIDA)...")
         print("🔧 ESTRATÉGIA: Inclusiva Híbrida (buffer 10m para logradouro e buffer)")
