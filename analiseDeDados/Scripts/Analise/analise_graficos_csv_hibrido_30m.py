@@ -293,10 +293,8 @@ class AnaliseGraficosCSVHibrido:
         plt.tight_layout()
         plt.subplots_adjust(bottom=0.2)  # Deixar espaço para a legenda abaixo do gráfico
         
-        # Salvar gráfico
-        nome_arquivo = "grafico_distribuicao_periodos_30m.png"
-        plt.savefig(nome_arquivo, dpi=300, bbox_inches='tight')
-        print(f"✅ Gráfico salvo: {nome_arquivo}")
+        # Não salvar gráfico como PNG - apenas exibir
+        print("📊 Gráfico de distribuição de períodos gerado (não salvo como PNG)")
         
         plt.show()
     
@@ -344,10 +342,8 @@ class AnaliseGraficosCSVHibrido:
         
         plt.tight_layout()
         
-        # Salvar gráfico
-        nome_arquivo = "grafico_efetividade_faixas_30m.png"
-        plt.savefig(nome_arquivo, dpi=300, bbox_inches='tight')
-        print(f"✅ Gráfico salvo: {nome_arquivo}")
+        # Não salvar gráfico como PNG - apenas exibir
+        print("📊 Gráfico de efetividade por faixas gerado (não salvo como PNG)")
         
         plt.show()
     
@@ -400,10 +396,8 @@ class AnaliseGraficosCSVHibrido:
         
         plt.tight_layout()
         
-        # Salvar gráfico
-        nome_arquivo = "grafico_tipo_vitima_30m.png"
-        plt.savefig(nome_arquivo, dpi=300, bbox_inches='tight')
-        print(f"✅ Gráfico salvo: {nome_arquivo}")
+        # Não salvar gráfico como PNG - apenas exibir
+        print("📊 Gráfico de tipo de vítima gerado (não salvo como PNG)")
         
         plt.show()
     
@@ -458,10 +452,8 @@ class AnaliseGraficosCSVHibrido:
         
         plt.tight_layout()
         
-        # Salvar gráfico
-        nome_arquivo = "grafico_gravidade_acidentes_30m.png"
-        plt.savefig(nome_arquivo, dpi=300, bbox_inches='tight')
-        print(f"✅ Gráfico salvo: {nome_arquivo}")
+        # Não salvar gráfico como PNG - apenas exibir
+        print("📊 Gráfico de gravidade dos acidentes gerado (não salvo como PNG)")
         
         plt.show()
     
@@ -527,10 +519,8 @@ class AnaliseGraficosCSVHibrido:
         plt.grid(True, alpha=0.3)
         plt.tight_layout()
         
-        # Salvar gráfico
-        nome_arquivo = "grafico_variacao_percentual_30m.png"
-        plt.savefig(nome_arquivo, dpi=300, bbox_inches='tight')
-        print(f"✅ Gráfico salvo: {nome_arquivo}")
+        # Não salvar gráfico como PNG - apenas exibir
+        print("📊 Gráfico de variação percentual gerado (não salvo como PNG)")
         
         plt.show()
     
@@ -604,10 +594,8 @@ class AnaliseGraficosCSVHibrido:
         plt.grid(True, alpha=0.3)
         plt.tight_layout()
         
-        # Salvar gráfico
-        nome_arquivo = "grafico_top5_reducao_30m.png"
-        plt.savefig(nome_arquivo, dpi=300, bbox_inches='tight')
-        print(f"✅ Gráfico salvo: {nome_arquivo}")
+        # Não salvar gráfico como PNG - apenas exibir
+        print("📊 Gráfico top 5 redução gerado (não salvo como PNG)")
         
         plt.show()
     
@@ -681,10 +669,8 @@ class AnaliseGraficosCSVHibrido:
         plt.grid(True, alpha=0.3)
         plt.tight_layout()
         
-        # Salvar gráfico
-        nome_arquivo = "grafico_top5_aumento_30m.png"
-        plt.savefig(nome_arquivo, dpi=300, bbox_inches='tight')
-        print(f"✅ Gráfico salvo: {nome_arquivo}")
+        # Não salvar gráfico como PNG - apenas exibir
+        print("📊 Gráfico top 5 aumento gerado (não salvo como PNG)")
         
         plt.show()
     
