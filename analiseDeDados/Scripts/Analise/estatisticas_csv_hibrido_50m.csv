@@ -1,0 +1,31 @@
+﻿nome_faixa,tipo_analise,periodo_antes_dias,periodo_depois_dias,total_antes,total_depois,vitimas_fatais_antes,vitimas_fatais_depois,vitimas_graves_antes,vitimas_graves_depois,vitimas_leves_antes,vitimas_leves_depois,vitimas_nao_disponivel_antes,vitimas_nao_disponivel_depois,variacao_total,variacao_fatais,variacao_graves,variacao_leves,variacao_nao_disponivel,efetividade
+Av Gov Carvalho Pinto,adaptativo (10 meses),306,306,3,6,0,0,1,1,2,3,0,2,100.0,0.0,0.0,50.0,100.0,Aumento
+Av Prof Luiz Ignacio Anhaia Mello,1 ano completo,364,364,1,1,0,0,0,0,1,1,0,0,0.0,0.0,0.0,0.0,0.0,Neutro
+Av Sumare,1 ano completo,365,365,6,2,0,0,1,0,2,2,3,0,-66.66666666666666,0.0,-100.0,0.0,-100.0,Redução
+Avenida Aricanduva,adaptativo (11 meses),334,334,21,23,2,2,0,0,12,15,7,6,9.523809523809524,0.0,0.0,25.0,-14.285714285714285,Aumento
+Avenida Bandeirantes,1 ano completo,365,365,118,97,4,0,1,5,57,53,56,39,-17.796610169491526,-100.0,400.0,-7.017543859649122,-30.357142857142854,Redução
+Avenida Cursino,adaptativo (11 meses),338,338,6,4,0,0,1,0,3,1,2,3,-33.33333333333333,0.0,-100.0,-66.66666666666666,50.0,Redução
+Avenida Doutor Ricardo Jafet,adaptativo (8 meses),240,240,7,3,0,0,0,0,2,2,5,1,-57.14285714285714,0.0,0.0,0.0,-80.0,Redução
+Avenida Dumont Villares,1 ano completo,365,365,18,27,1,1,2,0,9,9,6,17,50.0,0.0,-100.0,0.0,183.33333333333331,Aumento
+Avenida Eliseu de Almeida,1 ano completo,365,365,11,11,0,1,0,0,4,2,7,8,0.0,100.0,0.0,-50.0,14.285714285714285,Neutro
+Avenida Escola Politecnica,adaptativo (9 meses),271,271,7,7,1,1,0,0,3,5,3,1,0.0,0.0,0.0,66.66666666666666,-66.66666666666666,Neutro
+Avenida Faria Lima,1 ano completo,365,365,35,24,1,0,1,0,18,14,15,10,-31.428571428571427,-100.0,-100.0,-22.22222222222222,-33.33333333333333,Redução
+Avenida Gastão Vidigal,1 ano completo,365,365,2,4,0,0,0,0,1,1,1,3,100.0,0.0,0.0,0.0,200.0,Aumento
+Avenida Inajar de Souza,adaptativo (10 meses),306,306,24,33,1,2,1,1,15,21,7,9,37.5,100.0,0.0,40.0,28.57142857142857,Aumento
+Avenida Jacu Pessego,1 ano completo,365,365,6,6,2,0,1,0,2,4,1,2,0.0,-100.0,-100.0,100.0,100.0,Neutro
+Avenida Salim Farah Maluf,adaptativo (11 meses),334,334,52,49,1,0,1,0,24,31,26,18,-5.769230769230769,-100.0,-100.0,29.166666666666668,-30.76923076923077,Redução
+Avenida Tancredo Neves,1 ano completo,364,364,49,40,1,2,4,1,25,23,19,14,-18.367346938775512,100.0,-75.0,-8.0,-26.31578947368421,Redução
+Avenida Washigton Luis,1 ano completo,365,365,3,1,0,0,0,1,1,0,2,0,-66.66666666666666,0.0,100.0,-100.0,-100.0,Redução
+Avenida Zaki Narchi,1 ano completo,365,365,1,3,0,1,0,0,1,0,0,2,200.0,100.0,0.0,-100.0,100.0,Aumento
+Avenida das Nações Unidas,1 ano completo,365,365,26,12,0,1,0,0,16,7,10,4,-53.84615384615385,100.0,0.0,-56.25,-60.0,Redução
+Avenida do Estado,1 ano completo,365,365,12,18,1,2,0,0,6,9,5,7,50.0,100.0,0.0,50.0,40.0,Aumento
+Avenidas Sen. Teotônio Vilela,adaptativo (9 meses),271,271,9,19,2,3,2,2,4,8,1,6,111.11111111111111,50.0,0.0,100.0,500.0,Aumento
+Braz Leme,1 ano completo,365,365,14,27,0,1,1,0,5,16,8,10,92.85714285714286,100.0,-100.0,220.00000000000003,25.0,Aumento
+Corredor Norte-Sul,1 ano completo,365,365,53,61,1,0,2,2,32,28,18,31,15.09433962264151,-100.0,0.0,-12.5,72.22222222222221,Aumento
+Miguel Yunes,1 ano completo,365,365,15,19,1,1,2,1,7,10,5,7,26.666666666666668,0.0,-50.0,42.857142857142854,40.0,Aumento
+Rua Abrão Professor de Moraes,adaptativo (8 meses),240,240,0,1,0,0,0,0,0,0,0,1,100.0,0.0,0.0,0.0,100.0,Aumento
+Rua Santa Eulália,1 ano completo,365,365,1,1,0,0,0,0,1,0,0,1,0.0,0.0,0.0,-100.0,100.0,Neutro
+Rua Sapetuba,adaptativo (8 meses),240,240,4,0,0,0,1,0,2,0,1,0,-100.0,0.0,-100.0,-100.0,-100.0,Redução
+Rua Vergueiro,adaptativo (10 meses),306,306,4,1,0,0,0,0,3,1,1,0,-75.0,0.0,0.0,-66.66666666666666,-100.0,Redução
+Tunel Aryton Senna,1 ano completo,365,365,1,3,0,0,0,0,1,1,0,2,200.0,0.0,0.0,0.0,100.0,Aumento
+Viaduto Pres Joao Goulart (Minhocão),adaptativo (11 meses),338,338,16,16,0,0,2,0,11,9,3,7,0.0,0.0,-100.0,-18.181818181818183,133.33333333333331,Neutro
