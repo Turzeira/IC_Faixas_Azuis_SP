@@ -110,19 +110,23 @@ class AnaliseGraficosCSVHibrido:
             acidentes_antes = df_faixa[df_faixa['periodo_relativo'] == 'ANTES']
             acidentes_depois = df_faixa[df_faixa['periodo_relativo'] == 'DEPOIS']
             
-            # Calcular estatísticas básicas
-            total_antes = len(acidentes_antes)
-            total_depois = len(acidentes_depois)
+            # Calcular estatísticas básicas (EXCLUINDO registros neutros)
+            # Contar apenas acidentes reais, não registros neutros
+            acidentes_reais_antes = acidentes_antes[acidentes_antes['metodo_atribuicao'] != 'NEUTRO']
+            acidentes_reais_depois = acidentes_depois[acidentes_depois['metodo_atribuicao'] != 'NEUTRO']
             
-            # Calcular vítimas
-            vitimas_fatais_antes = acidentes_antes['vitimas_fatais'].sum()
-            vitimas_fatais_depois = acidentes_depois['vitimas_fatais'].sum()
-            vitimas_graves_antes = acidentes_antes['vitimas_graves'].sum()
-            vitimas_graves_depois = acidentes_depois['vitimas_graves'].sum()
-            vitimas_leves_antes = acidentes_antes['vitimas_leves'].sum()
-            vitimas_leves_depois = acidentes_depois['vitimas_leves'].sum()
-            vitimas_nao_disponivel_antes = acidentes_antes['vitimas_nao_disponivel'].sum()
-            vitimas_nao_disponivel_depois = acidentes_depois['vitimas_nao_disponivel'].sum()
+            total_antes = len(acidentes_reais_antes)
+            total_depois = len(acidentes_reais_depois)
+            
+            # Calcular vítimas (usando apenas acidentes reais)
+            vitimas_fatais_antes = acidentes_reais_antes['vitimas_fatais'].sum()
+            vitimas_fatais_depois = acidentes_reais_depois['vitimas_fatais'].sum()
+            vitimas_graves_antes = acidentes_reais_antes['vitimas_graves'].sum()
+            vitimas_graves_depois = acidentes_reais_depois['vitimas_graves'].sum()
+            vitimas_leves_antes = acidentes_reais_antes['vitimas_leves'].sum()
+            vitimas_leves_depois = acidentes_reais_depois['vitimas_leves'].sum()
+            vitimas_nao_disponivel_antes = acidentes_reais_antes['vitimas_nao_disponivel'].sum()
+            vitimas_nao_disponivel_depois = acidentes_reais_depois['vitimas_nao_disponivel'].sum()
             
             # Calcular variação percentual
             def calcular_variacao(antes, depois):

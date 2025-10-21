@@ -111,19 +111,23 @@ class AnaliseGraficosCSVHibrido:
             acidentes_antes = df_faixa[df_faixa['periodo_relativo'] == 'ANTES']
             acidentes_depois = df_faixa[df_faixa['periodo_relativo'] == 'DEPOIS']
             
-            # Calcular estatísticas básicas
-            total_antes = len(acidentes_antes)
-            total_depois = len(acidentes_depois)
+            # Calcular estatísticas básicas (EXCLUINDO registros neutros)
+            # Contar apenas acidentes reais, não registros neutros
+            acidentes_reais_antes = acidentes_antes[acidentes_antes['metodo_atribuicao'] != 'NEUTRO']
+            acidentes_reais_depois = acidentes_depois[acidentes_depois['metodo_atribuicao'] != 'NEUTRO']
             
-            # Calcular vítimas
-            vitimas_fatais_antes = acidentes_antes['vitimas_fatais'].sum()
-            vitimas_fatais_depois = acidentes_depois['vitimas_fatais'].sum()
-            vitimas_graves_antes = acidentes_antes['vitimas_graves'].sum()
-            vitimas_graves_depois = acidentes_depois['vitimas_graves'].sum()
-            vitimas_leves_antes = acidentes_antes['vitimas_leves'].sum()
-            vitimas_leves_depois = acidentes_depois['vitimas_leves'].sum()
-            vitimas_nao_disponivel_antes = acidentes_antes['vitimas_nao_disponivel'].sum()
-            vitimas_nao_disponivel_depois = acidentes_depois['vitimas_nao_disponivel'].sum()
+            total_antes = len(acidentes_reais_antes)
+            total_depois = len(acidentes_reais_depois)
+            
+            # Calcular vítimas (usando apenas acidentes reais)
+            vitimas_fatais_antes = acidentes_reais_antes['vitimas_fatais'].sum()
+            vitimas_fatais_depois = acidentes_reais_depois['vitimas_fatais'].sum()
+            vitimas_graves_antes = acidentes_reais_antes['vitimas_graves'].sum()
+            vitimas_graves_depois = acidentes_reais_depois['vitimas_graves'].sum()
+            vitimas_leves_antes = acidentes_reais_antes['vitimas_leves'].sum()
+            vitimas_leves_depois = acidentes_reais_depois['vitimas_leves'].sum()
+            vitimas_nao_disponivel_antes = acidentes_reais_antes['vitimas_nao_disponivel'].sum()
+            vitimas_nao_disponivel_depois = acidentes_reais_depois['vitimas_nao_disponivel'].sum()
             
             # Calcular variação percentual
             def calcular_variacao(antes, depois):
@@ -288,6 +292,12 @@ class AnaliseGraficosCSVHibrido:
         
         plt.tight_layout()
         plt.subplots_adjust(bottom=0.2)  # Deixar espaço para a legenda abaixo do gráfico
+        
+        # Salvar gráfico
+        nome_arquivo = "grafico_distribuicao_periodos_30m.png"
+        plt.savefig(nome_arquivo, dpi=300, bbox_inches='tight')
+        print(f"✅ Gráfico salvo: {nome_arquivo}")
+        
         plt.show()
     
     def gerar_grafico_efetividade_faixas(self):
@@ -333,6 +343,12 @@ class AnaliseGraficosCSVHibrido:
                     bbox=dict(boxstyle="round,pad=0.3", facecolor='black', alpha=0.7))
         
         plt.tight_layout()
+        
+        # Salvar gráfico
+        nome_arquivo = "grafico_efetividade_faixas_30m.png"
+        plt.savefig(nome_arquivo, dpi=300, bbox_inches='tight')
+        print(f"✅ Gráfico salvo: {nome_arquivo}")
+        
         plt.show()
     
     
@@ -383,6 +399,12 @@ class AnaliseGraficosCSVHibrido:
                         fontweight='bold', fontsize=10, color='black')
         
         plt.tight_layout()
+        
+        # Salvar gráfico
+        nome_arquivo = "grafico_tipo_vitima_30m.png"
+        plt.savefig(nome_arquivo, dpi=300, bbox_inches='tight')
+        print(f"✅ Gráfico salvo: {nome_arquivo}")
+        
         plt.show()
     
     def gerar_grafico_gravidade_acidentes(self):
@@ -435,6 +457,12 @@ class AnaliseGraficosCSVHibrido:
                     str(int(valor)), ha='center', va='bottom', fontweight='bold')
         
         plt.tight_layout()
+        
+        # Salvar gráfico
+        nome_arquivo = "grafico_gravidade_acidentes_30m.png"
+        plt.savefig(nome_arquivo, dpi=300, bbox_inches='tight')
+        print(f"✅ Gráfico salvo: {nome_arquivo}")
+        
         plt.show()
     
     def gerar_grafico_variacao_percentual(self):
@@ -498,6 +526,12 @@ class AnaliseGraficosCSVHibrido:
         
         plt.grid(True, alpha=0.3)
         plt.tight_layout()
+        
+        # Salvar gráfico
+        nome_arquivo = "grafico_variacao_percentual_30m.png"
+        plt.savefig(nome_arquivo, dpi=300, bbox_inches='tight')
+        print(f"✅ Gráfico salvo: {nome_arquivo}")
+        
         plt.show()
     
     def gerar_grafico_top5_reducao(self):
@@ -569,6 +603,12 @@ class AnaliseGraficosCSVHibrido:
         
         plt.grid(True, alpha=0.3)
         plt.tight_layout()
+        
+        # Salvar gráfico
+        nome_arquivo = "grafico_top5_reducao_30m.png"
+        plt.savefig(nome_arquivo, dpi=300, bbox_inches='tight')
+        print(f"✅ Gráfico salvo: {nome_arquivo}")
+        
         plt.show()
     
     def gerar_grafico_top5_aumento(self):
@@ -640,6 +680,12 @@ class AnaliseGraficosCSVHibrido:
         
         plt.grid(True, alpha=0.3)
         plt.tight_layout()
+        
+        # Salvar gráfico
+        nome_arquivo = "grafico_top5_aumento_30m.png"
+        plt.savefig(nome_arquivo, dpi=300, bbox_inches='tight')
+        print(f"✅ Gráfico salvo: {nome_arquivo}")
+        
         plt.show()
     
     
@@ -770,22 +816,28 @@ def main():
     print("="*60)
     
     # Criar instância da análise
+    print("📝 Criando instância da análise...")
     analise = AnaliseGraficosCSVHibrido()
     
     try:
         # 1. Carregar dados
+        print("📊 Iniciando carregamento de dados...")
         analise.carregar_dados()
         
         # 2. Calcular estatísticas
+        print("📈 Calculando estatísticas de efetividade...")
         analise.calcular_estatisticas_efetividade()
         
         # 3. Imprimir comparação das faixas
+        print("📋 Imprimindo comparação das faixas...")
         analise.imprimir_comparacao_faixas()
         
         # 4. Gerar todos os gráficos
+        print("🎨 Gerando todos os gráficos...")
         analise.gerar_todos_graficos()
         
         # 5. Salvar estatísticas
+        print("💾 Salvando estatísticas...")
         analise.salvar_estatisticas()
         
         print("\n🎉 Análise de gráficos concluída com sucesso!")
