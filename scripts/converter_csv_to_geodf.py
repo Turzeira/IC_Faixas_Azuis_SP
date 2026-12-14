@@ -12,7 +12,14 @@ from tqdm import tqdm
 logger = get_logger(__name__)
 
 # Inicializa cliente ORS
-client = Client(key='REDACTED_API_KEY')
+api_key = os.getenv("OPENROUTESERVICE_API_KEY")
+
+if not api_key:
+    raise RuntimeError(
+        "Configure a variável OPENROUTESERVICE_API_KEY."
+    )
+
+client = Client(key=api_key)
 
 # Caminhos
 input_dir = '../data/processed'
