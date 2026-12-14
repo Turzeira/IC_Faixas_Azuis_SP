@@ -34,6 +34,42 @@ Desenvolvimento de uma metodologia de análise que integra dados de acidentes de
 
 As comparações temporais e espaciais apoiam a avaliação da política pública, mas não demonstram, isoladamente, uma relação causal.
 
+
+## Visualizações do projeto
+
+### 1. Mapeamento das Faixas Azuis
+
+Visualização geográfica das Faixas Azuis existentes e planejadas,
+utilizada como base para a análise espacial do projeto.
+
+![Mapeamento das Faixas Azuis](docs/images/01-mapeamento-faixas-azuis.png)
+
+### 2. Análise comparativa de efetividade
+
+Comparação da evolução dos acidentes antes e depois da implementação
+das Faixas Azuis, considerando um buffer de 30 metros.
+
+Na análise apresentada, foram contabilizadas 437 ocorrências antes
+e 391 depois, correspondendo a uma redução observada de 10,5%.
+
+Entre as 30 faixas analisadas, 13 apresentaram diminuição,
+6 permaneceram neutras e 11 apresentaram aumento.
+
+![Análise comparativa de efetividade](docs/images/02-analise-comparativa-30m.png)
+
+### 3. Distribuição geoespacial dos sinistros
+
+Mapeamento de 86.373 sinistros únicos registrados na base analisada
+entre 2015 e 2025, permitindo explorar sua distribuição espacial
+e contextualizar os resultados da pesquisa.
+
+![Mapa de sinistros únicos](docs/images/03-mapa-sinistros-unicos.png)
+
+*Visualizações desenvolvidas no projeto com Folium e OpenStreetMap.
+Os resultados comparativos não representam, isoladamente,
+uma demonstração de causalidade.*
+
+
 ## Tecnologias utilizadas
 
 | Tecnologia | Aplicação |
