@@ -137,3 +137,127 @@ Algumas instruções históricas podem exigir atualização.
 **Arthur Nunes Ribeiro**
 
 Bacharelado em Sistemas de Informação — UNESP
+
+
+<!-- homologacao-tecnica-2026 -->
+
+## Compatibilidade e homologação técnica
+
+Em dezembro de 2026, o projeto passou por uma revisão
+de compatibilidade, segurança e reprodutibilidade,
+preservando os dados e os resultados científicos originais.
+
+- Python 3.12.16.
+- Ambiente virtual independente.
+- OpenRouteService 2.3.3.
+- Dependências homologadas registradas em lockfile.
+- Aplicação Streamlit validada no macOS.
+- Integração com o endpoint atualizado da API.
+
+
+### Execução local
+
+Recomenda-se Python 3.12 e um ambiente virtual independente.
+
+**macOS**
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-macos.lock.txt
+bash executar_app.sh
+```
+
+**Linux**
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+bash executar_app.sh
+```
+
+**Windows**
+
+```powershell
+py -3.12 -m venv .venv
+.venv/Scripts/python.exe -m pip install -r requirements.txt
+./executar_app.bat
+```
+
+A aplicação estará disponível em
+http://127.0.0.1:8513.
+
+A versão V2 é a versão principal da aplicação.
+A V1 permanece preservada para fins históricos.
+
+A homologação foi realizada no macOS.
+Windows e Linux ainda não foram homologados.
+
+
+### Integração com OpenRouteService
+
+A visualização das bases geoespaciais já processadas
+não exige uma chave de API pessoal.
+
+O processamento de novas rotas requer uma credencial
+própria do OpenRouteService, disponível em:
+
+https://account.heigit.org/manage/key
+
+A credencial deve ser fornecida pela variável de
+ambiente `OPENROUTESERVICE_API_KEY`.
+
+Endpoint utilizado:
+
+`https://api.heigit.org/openrouteservice`
+
+Nenhuma credencial real deve ser adicionada ao
+código-fonte ou ao repositório.
+
+No macOS, é possível recuperar uma credencial
+previamente armazenada no Keychain:
+
+```bash
+export OPENROUTESERVICE_API_KEY="$(security find-generic-password -a "$USER" -s "OpenRouteService.Portfolio" -w)"
+```
+
+Após a utilização, remova a variável:
+
+```bash
+unset OPENROUTESERVICE_API_KEY
+```
+
+O conversor realiza operações de gravação.
+Antes de processar novas rotas, recomenda-se revisar
+os diretórios configurados e trabalhar com cópias
+das bases originais.
+
+### Resultados da homologação do conversor
+
+O teste foi realizado com uma rota de referência,
+utilizando arquivos temporários e uma consulta real
+ao OpenRouteService.
+
+| Validação | Resultado |
+| --- | --- |
+| Autenticação na API | Aprovada |
+| Tempo da consulta de referência | 1,01 segundo |
+| Distância calculada | 3,404 km |
+| Geometria | LineString |
+| Vértices | 90 |
+| Sistema de coordenadas | EPSG:4326 |
+| Correspondência com a geometria da API | Aprovada |
+| Reutilização do cache em memória | Aprovada |
+| Novas consultas ao reutilizar o cache | 0 |
+| Alterações nas bases científicas versionadas | Nenhuma |
+
+A homologação foi realizada de forma isolada,
+sem executar o processamento global das bases
+nem substituir os resultados históricos.
+
+Os tempos de resposta são observações pontuais,
+não garantias de desempenho.
+
+Os testes não constituem uma nova validação
+estatística dos resultados da pesquisa.

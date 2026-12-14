@@ -19,7 +19,7 @@ if not api_key:
         "Configure a variável OPENROUTESERVICE_API_KEY."
     )
 
-client = Client(key=api_key)
+client = Client(key=api_key, base_url="https://api.heigit.org/openrouteservice")
 
 # Caminhos
 input_dir = '../data/processed'
